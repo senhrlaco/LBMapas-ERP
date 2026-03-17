@@ -9,12 +9,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/clientes")
+@CrossOrigin(origins = "*")
 public class ClienteController {
 
     @Autowired
     private ClienteRepository repository;
 
-    // Rota para LISTAR todos os clientes (O mobile vai usar para desenhar o mapa)
+    // Rota para LISTAR todos os clientes
     @GetMapping
     public List<Cliente> listarTodos() {
         return repository.findAll();
