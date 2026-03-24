@@ -15,13 +15,13 @@ public class ClienteController {
     @Autowired
     private ClienteRepository repository;
 
-    // Rota para LISTAR todos os clientes
+    // Rota para listar todos os clientes
     @GetMapping
     public List<Cliente> listarTodos() {
         return repository.findAll();
     }
 
-    // Rota para salvar um cliente novo (O mobile vai usar no check-in)
+    // Rota para salvar um cliente novo
     @PostMapping
     public Cliente salvar(@RequestBody Cliente cliente) {
         return repository.save(cliente);
@@ -33,10 +33,9 @@ public class ClienteController {
         Cliente novoCliente = new Cliente();
         novoCliente.setNomeEmpresa("Borracharia do Brabo - Caxias");
         novoCliente.setStatus("Satisfeito");
-        // Coordenadas reais de Duque de Caxias!
         novoCliente.setLatitude(-22.7856);
         novoCliente.setLongitude(-43.3115);
 
-        return repository.save(novoCliente); // Salva no banco H2 e devolve o resultado
+        return repository.save(novoCliente);
     }
 }

@@ -14,18 +14,14 @@ public class Cliente {
 
     private String nomeEmpresa;
 
-    // Status para definir a cor do pin no mapa (Ex: "Satisfeito", "Suporte", "Prospecção")
     private String status;
 
-    // Coordenadas GPS essenciais para o mapa do aplicativo
     private Double latitude;
+
     private Double longitude;
 
-    // Construtor vazio (obrigatório para o Spring Boot)
     public Cliente() {
     }
-
-    // Eles permitem que o Java leia e modifique essas informações com segurança
 
     public Long getId() {
         return id;

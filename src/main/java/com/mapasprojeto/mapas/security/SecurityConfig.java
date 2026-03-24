@@ -33,7 +33,6 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(req -> {
-                    // 👇 AQUI ESTÁ O SEGREDO: LIBERANDO AS PORTAS 👇
                     req.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
                     req.requestMatchers(HttpMethod.POST, "/auth").permitAll();
                     req.requestMatchers(HttpMethod.POST, "/usuario/cadastrar").permitAll();

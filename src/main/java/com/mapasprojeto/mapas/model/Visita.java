@@ -14,19 +14,14 @@ public class Visita {
 
     private String observacao;
 
-    // Relacionamentos
-
-    // (A Empresa/Cliente)
     @ManyToOne
     @JoinColumn(name = "cliente_id")
     private Cliente cliente;
 
-    //O Vendedor/Usuario)
     @ManyToOne
     @JoinColumn(name = "vendedor_id")
     private Usuario vendedor;
 
-    // Construtor Vazio
     public Visita() {
     }
 

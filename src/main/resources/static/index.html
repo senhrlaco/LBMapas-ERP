@@ -17,7 +17,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body { background-color: var(--bg-color); color: var(--text-main); height: 100vh; overflow-x: hidden; }
 
-        /* --- LOGIN --- */
+        /* LOGIN */
         #tela-login { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(135deg, #007bff 0%, #001f3f 100%); display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s ease; }
         .login-box { background: white; padding: 40px; border-radius: 15px; width: 350px; box-shadow: 0 15px 30px rgba(0,0,0,0.3); text-align: center; }
         .login-box h2 { margin-bottom: 20px; color: var(--primary); }
@@ -26,7 +26,7 @@
         .btn-login:hover { background: #0056b3; }
         .erro-login { color: var(--danger); font-size: 12px; margin-bottom: 10px; display: none; }
 
-        /* --- DASHBOARD --- */
+        /* DASHBOARD */
         #dashboard { display: none; padding: 20px; max-width: 1400px; margin: 0 auto; transition: all 0.3s ease; }
         header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         header h1 { font-size: 24px; color: var(--text-main); }
@@ -145,9 +145,9 @@
         let stompClient = null;
 
 
-        mapboxgl.accessToken = 'TOKEN';
+        mapboxgl.accessToken = 'pk.eyJ1Ijoic2VuaHJsYWNvIiwiYSI6ImNtbjRuMGJmMDAxc2wyeG9qMDF6M3ZidjQifQ.PN2O2wzfb-yRRjcseJRQQQ';
 
-        // --- 1. AUTENTICAÇÃO E LOGIN ---
+        // 1. AUTENTICAÇÃO E LOGIN
         function getHeadersAuth() { return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('erp_token')}` }; }
         function tratarErroAuth(res) { if (res.status === 403) { alert("Sessão expirada!"); fazerLogout(); } return res.json(); }
 
@@ -168,7 +168,7 @@
         }
         function fazerLogout() { localStorage.removeItem('erp_token'); location.reload(); }
 
-        // --- 2. MAPA ---
+        // 2. MAPA
         function iniciarSistema() {
             // Inicializa o Mapbox
             mapa = new mapboxgl.Map({
@@ -182,7 +182,7 @@
             // Cria o Vendedor no Mapa
             markerVendedor = new mapboxgl.Marker({ color: '#007bff' })
                 .setLngLat([-43.3039, -22.7853])
-                .setPopup(new mapboxgl.Popup().setHTML("<b>📍 Vendedor (Tempo Real)</b>"))
+                .setPopup(new mapboxgl.Popup().setHTML("<b>Vendedor (Teste)</b>"))
                 .addTo(mapa);
 
             conectarWebSocket();
@@ -199,14 +199,13 @@
                 console.log('Monitoramento em Tempo Real Ativo!');
                 stompClient.subscribe('/topic/localizacao', function (msg) {
                     const dados = JSON.parse(msg.body);
-                    // Deslizamento Suave!
                     markerVendedor.setLngLat([dados.longitude, dados.latitude]);
                     mapa.easeTo({ center: [dados.longitude, dados.latitude], duration: 1500 });
                 });
             });
         }
 
-        // --- 3. CLIENTES E DASHBOARD ---
+        // 3. CLIENTES E DASHBOARD
         function carregarClientesParaMapa() {
             fetch('http://localhost:8080/clientes', { headers: getHeadersAuth() })
                 .then(tratarErroAuth).then(clientes => {
@@ -225,7 +224,7 @@
         }
 
         function registrarVisita(idCliente, obs) {
-            const stats = ["Check-out: Negócio Fechado", "Check-out: Em Negociação", "Check-out: Cliente Ausente"];
+            const stats = ["Check-out: Parceria OK", "Check-out: Em Negociação", "Check-out: Cliente Off"];
             fetch('http://localhost:8080/visitas', {
                 method: 'POST', headers: getHeadersAuth(),
                 body: JSON.stringify({ observacao: obs.includes("Manual") ? stats[Math.floor(Math.random()*stats.length)] : obs, cliente: { id: idCliente }, vendedor: { id: 1 } })

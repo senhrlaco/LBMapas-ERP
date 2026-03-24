@@ -22,10 +22,8 @@ public class VisitaController {
         return repository.findAll();
     }
 
-    // Rota para o app mobile registrar o check-in
     @PostMapping
     public Visita registrarCheckin(@RequestBody Visita visita) {
-        // Pega a data e hora exata do servidor no momento do clique
         visita.setDataHora(LocalDateTime.now());
 
         return repository.save(visita);
